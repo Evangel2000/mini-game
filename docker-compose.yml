@@ -1,0 +1,9 @@
+version: '3'
+services:
+  frontend:
+    build: .
+    volumes:
+      - .:/mini-game
+      - /mini-game/node_modules
+    ports:
+      - "3000:3000"
