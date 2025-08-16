@@ -32,6 +32,22 @@ jobs:
           docker ps -a
           docker logs frontend
 
+      # Log in to GHCR
+      - name: Log in to GHCR
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Build and push Docker image
+      - name: Build and push frontend image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/evangel2000/mini-game:latest
+
       # (Optional) Push to Docker Hub or GHCR
       # Uncomment + configure secrets if you want publishing
       # - name: Log in to Docker Hub
